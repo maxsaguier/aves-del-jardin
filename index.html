@@ -95,6 +95,6 @@ $('vaciar').onclick=()=>{S={};lista();suma()};
 $('copiar').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(suma());b.textContent='Copiada'}catch{b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar lista',1800)};
 const abrir=()=>{const n=Object.keys(S).length;$('monto').textContent=n?'Tu selección suma '+$('tot').textContent+', sin IVA.':'';$('dlg').close();$('pago').showModal()};
 $('pagar').onclick=$('pagar2').onclick=abrir;$('cp').onclick=()=>$('pago').close();
-$('cop').onclick=async()=>{const b=$('cop');try{await navigator.clipboard.writeText('avesdeljardin');b.textContent='Alias copiado'}catch{getSelection().selectAllChildren($('alias'));b.textContent='Mantené apretado el alias para copiarlo'}setTimeout(()=>b.textContent='Copiar alias',4000)};
+$('cop').onclick=async()=>{const b=$('cop');try{await navigator.clipboard.writeText('avesdeljardin');b.textContent='Alias copiado'}catch{getSelection().selectAllChildren($('alias'));let ok=false;try{ok=document.execCommand('copy')}catch{}b.textContent=ok?'Alias copiado':'Mantené apretado el alias para copiarlo'}setTimeout(()=>b.textContent='Copiar alias',4000)};
 lista();suma();
 }</script></body></html>
